@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空気読めてる度クイズ</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+ crossorigin="anonymous"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,#0f172a,#164e63);
+  color:#fff;
+}
+header{
+  text-align:center;
+  padding:30px 16px;
+  background:linear-gradient(135deg,#0284c7,#7c3aed);
+}
+header h1{margin:0;font-size:30px}
+header p{color:#e0f2fe}
+.container{max-width:1050px;margin:auto;padding:20px}
+.ad-box{
+  margin:20px auto;
+  padding:10px;
+  min-height:90px;
+  background:#111827;
+  border:1px dashed #64748b;
+  border-radius:16px;
+}
+.status{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.badge{
+  background:#020617;
+  border:1px solid #475569;
+  border-radius:999px;
+  padding:10px 14px;
+}
+.card{
+  background:#020617;
+  border:1px solid #334155;
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.scene{
+  background:#f8fafc;
+  color:#111827;
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:18px;
+}
+.scene h2{margin-top:0}
+.choices{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.choice{
+  padding:16px;
+  border:none;
+  border-radius:16px;
+  background:#1e293b;
+  color:white;
+  font-size:16px;
+  font-weight:700;
+  text-align:left;
+  cursor:pointer;
+  border:1px solid #334155;
+}
+.choice:hover{background:#334155}
+.choice.best{background:#16a34a}
+.choice.bad{background:#dc2626}
+.explain{
+  margin-top:18px;
+  line-height:1.8;
+  color:#e5e7eb;
+}
+.next,.restart{
+  width:100%;
+  margin-top:18px;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  background:#f59e0b;
+  color:#111827;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+}
+.result{text-align:center}
+.result h2{font-size:34px}
+.result-score{
+  font-size:34px;
+  font-weight:900;
+}
+@media(max-width:700px){
+  header h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>空気読めてる度クイズ</h1>
+  <p>その場に合った一番自然な行動を選ぼう</p>
+</header>
+
+<div class="container">
+
+  <div class="ad-box">
+    <!-- UIゲーム -->
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-8398161859137802"
+      data-ad-slot="6325875393"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+  </div>
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+
+  <div class="status">
+    <div class="badge" id="count">問題 1 / 15</div>
+    <div class="badge" id="score">空気読めてる度 0</div>
+  </div>
+
+  <div id="app"></div>
+
+  <div class="ad-box">
+    <!-- UIゲーム -->
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-8398161859137802"
+      data-ad-slot="6325875393"
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+  </div>
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+
+</div>
+
+<script>
+const questions = [
+  {
+    scene:"友達が『最近ちょっと疲れてるんだよね』とつぶやきました。",
+    choices:[
+      {text:"『大丈夫？無理しすぎないでね』と軽く気遣う",point:2},
+      {text:"『俺の方がもっと疲れてるよ』と自分の話にする",point:0},
+      {text:"『気合いが足りないんじゃない？』と言う",point:0},
+      {text:"何も聞かずに別の話題に変える",point:1}
+    ],
+    explain:"相手が弱音を出した時は、まず軽く受け止めるのが自然です。"
+  },
+  {
+    scene:"職場で上司が忙しそうにしている時、質問したいことがあります。",
+    choices:[
+      {text:"『今少しだけよろしいですか？』と確認してから聞く",point:2},
+      {text:"すぐ横に行って長めに説明し始める",point:0},
+      {text:"大声で呼ぶ",point:0},
+      {text:"何も聞かずに自己判断で進める",point:1}
+    ],
+    explain:"相手の状況を見て、聞いていいタイミングか確認するのが空気を読める行動です。"
+  },
+  {
+    scene:"友達が新しい服を見せて『どう？』と聞いてきました。正直少し微妙です。",
+    choices:[
+      {text:"『色は似合ってるね』など良い点を伝える",point:2},
+      {text:"『正直ダサい』とはっきり言う",point:0},
+      {text:"無言で苦笑いする",point:0},
+      {text:"『自分なら着ないかな』とやんわり言う",point:1}
+    ],
+    explain:"正直さも大事ですが、相手が傷つきにくい伝え方を選ぶのが大切です。"
+  },
+  {
+    scene:"グループで話していて、1人だけ会話に入れていない人がいます。",
+    choices:[
+      {text:"その人にも話題を振る",point:2},
+      {text:"盛り上がっている人だけで話し続ける",point:0},
+      {text:"『静かだね』とみんなの前で言う",point:0},
+      {text:"目が合った時だけ笑う",point:1}
+    ],
+    explain:"会話に入れていない人へ自然に話を振れると、かなり空気が読めています。"
+  },
+  {
+    scene:"食事会で料理が残り1個になりました。",
+    choices:[
+      {text:"『誰か食べる？』と一度聞く",point:2},
+      {text:"すぐ自分が食べる",point:0},
+      {text:"じっと見つめて誰かが言うのを待つ",point:1},
+      {text:"『いらないよね？』と言って食べる",point:0}
+    ],
+    explain:"最後の1個は一度周りに確認すると自然です。"
+  },
+  {
+    scene:"友達が失恋した直後に落ち込んでいます。",
+    choices:[
+      {text:"無理に励まさず、話したければ聞く姿勢を見せる",point:2},
+      {text:"『次いけばいいじゃん』と軽く流す",point:0},
+      {text:"恋愛論を長く語る",point:0},
+      {text:"気分転換に誘うが、断られたら引く",point:1}
+    ],
+    explain:"落ち込んでいる相手には、正論よりも受け止める姿勢が大切です。"
+  },
+  {
+    scene:"LINEで相手の返信が明らかに短くなっています。",
+    choices:[
+      {text:"忙しい可能性を考えて、少し間を空ける",point:2},
+      {text:"『なんで返信冷たいの？』とすぐ聞く",point:0},
+      {text:"連続で何通も送る",point:0},
+      {text:"スタンプだけ送って様子を見る",point:1}
+    ],
+    explain:"相手の温度感が下がっている時は、追いすぎない方が自然です。"
+  },
+  {
+    scene:"初対面の人があまり話したがっていない様子です。",
+    choices:[
+      {text:"無理に深掘りせず、軽い話題にする",point:2},
+      {text:"恋愛や収入など踏み込んだ質問をする",point:0},
+      {text:"沈黙が嫌で質問攻めにする",point:0},
+      {text:"相手の反応を見ながら短く会話する",point:1}
+    ],
+    explain:"初対面では距離感を詰めすぎないことが大切です。"
+  },
+  {
+    scene:"誰かが小さなミスをして、本人も気まずそうにしています。",
+    choices:[
+      {text:"大ごとにせず、必要ならさりげなくフォローする",point:2},
+      {text:"みんなの前で指摘する",point:0},
+      {text:"笑いにしていじる",point:0},
+      {text:"あとで個別に軽く伝える",point:1}
+    ],
+    explain:"本人が気まずそうな時は、必要以上に目立たせないのが優しさです。"
+  },
+  {
+    scene:"会議で自分の意見を言いたいですが、他の人が話している途中です。",
+    choices:[
+      {text:"話が一区切りつくまで待ってから発言する",point:2},
+      {text:"途中でかぶせて話す",point:0},
+      {text:"大きくため息をつく",point:0},
+      {text:"チャットに短くメモしておく",point:1}
+    ],
+    explain:"発言タイミングを待てる人は、場の流れを読めています。"
+  },
+  {
+    scene:"友達が自慢話をしていて、周りが少し引いています。",
+    choices:[
+      {text:"話を受けつつ、自然に別の人にも話題を振る",point:2},
+      {text:"『自慢？』とその場で言う",point:0},
+      {text:"無視する",point:0},
+      {text:"軽く相づちして様子を見る",point:1}
+    ],
+    explain:"場が偏った時に、自然にバランスを取れると空気を読めています。"
+  },
+  {
+    scene:"飲み会で帰りたそうな人がいます。",
+    choices:[
+      {text:"『そろそろ帰る？』と逃げ道を作る",point:2},
+      {text:"『まだ帰らないよね？』と圧をかける",point:0},
+      {text:"気づかないふりをする",point:1},
+      {text:"みんなの前で『帰りたいの？』と聞く",point:0}
+    ],
+    explain:"帰りたい人に逃げ道を作れるのは、かなり気遣い力があります。"
+  },
+  {
+    scene:"相手が冗談を言いましたが、あまり面白くありません。",
+    choices:[
+      {text:"軽く笑って流す",point:2},
+      {text:"『全然面白くない』と言う",point:0},
+      {text:"無表情で黙る",point:0},
+      {text:"話題を変える",point:1}
+    ],
+    explain:"場を壊さず軽く受け流すのも大事なコミュニケーションです。"
+  },
+  {
+    scene:"友達が新しい挑戦を始めたと話してきました。",
+    choices:[
+      {text:"『いいね、応援してる』とまず肯定する",point:2},
+      {text:"失敗する理由をすぐ言う",point:0},
+      {text:"自分の成功体験を長く語る",point:0},
+      {text:"詳しく聞いてみる",point:1}
+    ],
+    explain:"相手の前向きな話には、まず肯定的に反応すると空気が良いです。"
+  },
+  {
+    scene:"SNSで友達の投稿に少し間違いを見つけました。",
+    choices:[
+      {text:"必要なら個別メッセージでやんわり伝える",point:2},
+      {text:"コメント欄で強く指摘する",point:0},
+      {text:"スクショして他の人に送る",point:0},
+      {text:"大きな問題でなければスルーする",point:1}
+    ],
+    explain:"人前で恥をかかせない伝え方ができると、空気を読めています。"
+  }
+];
+
+let index = 0;
+let total = 0;
+let answered = false;
+
+function render(){
+  answered = false;
+  const q = questions[index];
+
+  document.getElementById("count").textContent = `問題 ${index + 1} / ${questions.length}`;
+  document.getElementById("score").textContent = `空気読めてる度 ${total}`;
+
+  document.getElementById("app").innerHTML = `
+    <div class="card">
+      <div class="scene">
+        <h2>シチュエーション</h2>
+        <p>${q.scene}</p>
+      </div>
+
+      <p style="color:#cbd5e1">一番自然だと思う行動を選んでください。</p>
+
+      <div class="choices">
+        ${q.choices.map((c,i)=>`
+          <button class="choice" onclick="answer(${i}, this)">
+            ${c.text}
+          </button>
+        `).join("")}
+      </div>
+
+      <div id="explain" class="explain"></div>
+    </div>
+  `;
+}
+
+function answer(i, btn){
+  if(answered) return;
+  answered = true;
+
+  const q = questions[index];
+  const selected = q.choices[i];
+  total += selected.point;
+
+  const buttons = document.querySelectorAll(".choice");
+
+  buttons.forEach((b,idx)=>{
+    if(q.choices[idx].point === 2) b.classList.add("best");
+    if(b === btn && selected.point === 0) b.classList.add("bad");
+  });
+
+  document.getElementById("score").textContent = `空気読めてる度 ${total}`;
+
+  let reaction = "";
+  if(selected.point === 2) reaction = "かなり自然な対応！";
+  else if(selected.point === 1) reaction = "悪くない対応です。";
+  else reaction = "ちょっと空気を読み外しているかも…";
+
+  document.getElementById("explain").innerHTML = `
+    <strong>${reaction}</strong><br>
+    ${q.explain}
+    <button class="next" onclick="next()">次の問題へ</button>
+  `;
+
+  setTimeout(()=>{
+    next();
+  },2200);
+}
+
+function next(){
+  index++;
+  if(index >= questions.length){
+    finish();
+  }else{
+    render();
+  }
+}
+
+function finish(){
+  const max = questions.length * 2;
+  const percent = Math.round(total / max * 100);
+
+  let title = "";
+  let comment = "";
+
+  if(percent >= 90){
+    title = "空気読みマスター";
+    comment = "かなり場の空気を読めています。相手の気持ちや場の流れを自然に見られるタイプです。";
+  }else if(percent >= 70){
+    title = "かなり読めてるタイプ";
+    comment = "基本的な気遣いはかなりできています。少しだけタイミングを意識するとさらに良くなります。";
+  }else if(percent >= 50){
+    title = "普通に読めてるタイプ";
+    comment = "大きく外してはいません。相手の表情や返信の温度感を見るとさらに上達します。";
+  }else{
+    title = "マイペースタイプ";
+    comment = "少し自分のペースが出やすいかもしれません。相手が今どう感じているかを一度考えると良くなります。";
+  }
+
+  document.getElementById("app").innerHTML = `
+    <div class="card result">
+      <h2>${title}</h2>
+      <div class="result-score">${percent}%</div>
+      <p>${comment}</p>
+      <button class="restart" onclick="restart()">もう一度遊ぶ</button>
+    </div>
+  `;
+}
+
+function restart(){
+  index = 0;
+  total = 0;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
